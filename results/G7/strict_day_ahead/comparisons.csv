@@ -1,0 +1,3 @@
+model_a,model_b,metric,level,n_pairs,mean_a,mean_b,mean_diff_a_minus_b,diff_ci95_low,diff_ci95_high,wilcoxon_W,p_wilcoxon,effect_size_rank_biserial,p_permutation,min_attainable_p,a_better_in_n_pairs
+GB_strict_day_ahead,Persistence,rmse,fold (n=5),5,9.221946331079883,10.863741012260169,-1.641794681180285,-2.6078190358982467,-0.6757703264623226,0.0,0.0625,-1.0,0.0625,0.0625,5
+GB_strict_day_ahead,Persistence,rmse,station (n=53),53,4.919615273605494,5.544757049021695,-0.6251417754161993,-0.833724348216664,-0.4373325239443856,116.0,1.113022388598037e-07,-0.8378756114605171,9.999000099990002e-05,0.0,44

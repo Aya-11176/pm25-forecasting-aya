@@ -1,0 +1,13 @@
+{
+  "step": "strict_training_size_curve_and_monthly_test_errors",
+  "wall_seconds": 27.63074822899989,
+  "seed": 42,
+  "size_fractions": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "n_months": 16
+}

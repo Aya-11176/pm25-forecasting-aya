@@ -1,0 +1,57 @@
+group,comparison,left,right,n_common_features,spearman_rho,jaccard_top3,jaccard_top5,top5_overlap_share,rho_gt_0.8,top5_overlap_gt_60pct,context
+G7,across_folds,0,1,23,0.6284584980237155,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,0,2,23,0.8290513833992096,0.5,0.6666666666666666,0.8,True,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,0,3,23,0.7559288537549407,1.0,0.4285714285714285,0.6,False,False,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,0,4,23,0.8458498023715416,0.5,0.6666666666666666,0.8,True,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,1,2,23,0.674901185770751,0.2,0.6666666666666666,0.8,False,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,1,3,23,0.6274703557312253,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,1,4,23,0.6897233201581028,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,2,3,23,0.8359683794466403,0.5,0.6666666666666666,0.8,True,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,2,4,23,0.8211462450592886,0.5,1.0,1.0,True,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,3,4,23,0.8043478260869565,0.5,0.6666666666666666,0.8,True,True,GB_tuned_rank1|spatial|no_history23
+G7,across_folds,0,1,34,0.6203732681237291,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,0,2,34,0.0592553087765162,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1|standard|full34
+G7,across_folds,0,3,34,0.7572652984419583,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,0,4,34,0.557230298393267,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,1,2,34,0.2245319126647077,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,1,3,34,0.5859960250726187,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,1,4,34,0.429030329656573,1.0,1.0,1.0,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,2,3,34,0.1022544925613951,1.0,0.4285714285714285,0.6,False,False,GB_tuned_rank1|standard|full34
+G7,across_folds,2,4,34,0.2022326344695297,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,3,4,34,0.4854696136648709,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1|standard|full34
+G7,across_folds,0,1,34,0.4985482885085574,0.2,0.4285714285714285,0.6,False,False,GB_tuned_rank1|temporal|full34
+G7,across_folds,0,2,34,0.3200611471204207,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1|temporal|full34
+G7,across_folds,0,3,34,0.3656094861089046,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,0,4,34,0.5780665035384103,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,1,2,34,0.2659533887247048,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1|temporal|full34
+G7,across_folds,1,3,34,0.2798624452614567,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,1,4,34,0.2931601146976919,0.2,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,2,3,34,0.6288029353309891,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,2,4,34,0.6661060999847117,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,3,4,34,0.5309585690261428,0.5,1.0,1.0,False,True,GB_tuned_rank1|temporal|full34
+G7,across_folds,0,1,34,0.3493145679073151,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank2|temporal|full34
+G7,across_folds,0,2,34,0.185449728641032,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,0,3,34,0.2696792730780379,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank2|temporal|full34
+G7,across_folds,0,4,34,-0.0170985651311985,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank2|temporal|full34
+G7,across_folds,1,2,34,0.0772731309117416,0.5,0.25,0.4,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,1,3,34,0.4397599511234048,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,1,4,34,0.2272563818329643,1.0,0.4285714285714285,0.6,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,2,3,34,0.6110025320806962,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,2,4,34,0.5422614182417633,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank2|temporal|full34
+G7,across_folds,3,4,34,0.3321907136436609,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank2|temporal|full34
+G7,across_folds,0,1,34,0.3801665531761301,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,0,2,34,0.4114905657971537,0.0,0.4285714285714285,0.6,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,0,3,34,0.3239361305198537,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank3|temporal|full34
+G7,across_folds,0,4,34,0.5266656479217603,0.5,0.6666666666666666,0.8,False,True,GB_tuned_rank3|temporal|full34
+G7,across_folds,1,2,34,0.254698242933537,0.0,0.25,0.4,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,1,3,34,0.2510313216195569,0.2,0.4285714285714285,0.6,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,1,4,34,0.2690809084176709,0.2,0.6666666666666666,0.8,False,True,GB_tuned_rank3|temporal|full34
+G7,across_folds,2,3,34,0.6436974789915966,0.2,0.4285714285714285,0.6,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,2,4,34,0.6947818799404597,0.2,0.4285714285714285,0.6,False,False,GB_tuned_rank3|temporal|full34
+G7,across_folds,3,4,34,0.3902513572394841,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank3|temporal|full34
+G7,across_schemes,spatial|no_history23,standard|full34,23,0.3992094861660079,0.5,0.4285714285714285,0.6,False,False,GB_tuned_rank1 (mean over folds)
+G7,across_schemes,spatial|no_history23,temporal|full34,23,0.5049407114624506,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1 (mean over folds)
+G7,across_schemes,standard|full34,temporal|full34,34,0.5504965622612681,1.0,0.6666666666666666,0.8,False,True,GB_tuned_rank1 (mean over folds)
+G7,across_models_same_group,GB_tuned_rank1,GB_tuned_rank2,34,0.8985485103132161,0.5,1.0,1.0,True,True,"temporal, full34 (mean over folds)"
+G7,across_models_same_group,GB_tuned_rank1,GB_tuned_rank3,34,0.919022154316272,0.5,0.6666666666666666,0.8,True,True,"temporal, full34 (mean over folds)"
+G7,across_models_same_group,GB_tuned_rank2,GB_tuned_rank3,34,0.8826585179526355,0.5,0.6666666666666666,0.8,True,True,"temporal, full34 (mean over folds)"

@@ -1,0 +1,71 @@
+{
+  "wall_seconds_total": 147.35572680999985,
+  "grid_seconds_cache_lookup": 0.07689928099989629,
+  "grid_training_seconds": 2523.528047557001,
+  "sum_fold_fit_seconds": 102.02198207900051,
+  "selected_config": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 3
+  },
+  "grid_configurations": 36,
+  "search_space": {
+    "n_estimators": [
+      100,
+      200,
+      500
+    ],
+    "learning_rate": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "max_depth": [
+      3,
+      5,
+      7
+    ]
+  },
+  "n_strict_features": 21,
+  "n_spatial_features": 10,
+  "strict_features": [
+    "doy_sin",
+    "doy_cos",
+    "is_weekend",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag7",
+    "pm25_roll3_mean",
+    "pm25_roll7_mean",
+    "pm25_roll7_std",
+    "pm25_roll7_max",
+    "pm25_n_obs_7d",
+    "pm25_diff1",
+    "days_since_last_obs",
+    "aod_lag1",
+    "aod_lag2",
+    "aod_lag3",
+    "aod_roll3_mean",
+    "aod_roll7_max",
+    "days_since_high_aod",
+    "no2_lag1"
+  ],
+  "spatial_features": [
+    "doy_sin",
+    "doy_cos",
+    "is_weekend",
+    "aod_lag1",
+    "aod_lag2",
+    "aod_lag3",
+    "aod_roll3_mean",
+    "aod_roll7_max",
+    "days_since_high_aod",
+    "no2_lag1"
+  ],
+  "test_rmse_ci95_station_bootstrap": [
+    4.959719991713821,
+    6.143697323864543
+  ]
+}

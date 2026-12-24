@@ -1,0 +1,7 @@
+{
+  "step": "strict_feature_family_ablation",
+  "wall_seconds": 108.09808668599999,
+  "seed": 42,
+  "n_ablation_variants": 5,
+  "temporal_folds": 5
+}

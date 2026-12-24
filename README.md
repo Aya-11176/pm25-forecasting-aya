@@ -1,197 +1,98 @@
+# PM2.5 Forecasting with Gradient Boosting — G7
 
-# PM2.5 Forecasting — EDA & Time-Series Analysis
+Reproducible daily PM2.5 forecasting for the course-provided Mediterranean-basin dataset (2016–2026), using the group's assigned model: **Gradient Boosting**. The operational task is **one-day-ahead forecasting**: predict PM2.5 on day *t* using information available no later than day *t−1*.
 
-This repository contains the Exploratory Data Analysis (EDA), time-series analysis, feature engineering, and data-preparation workflow for a PM2.5 forecasting project.
+The repository retains two clearly separated analyses:
 
-The task is **one-day-ahead forecasting**: to predict PM2.5 on day *t*, all model inputs must be available no later than day *t − 1*.
+1. **Primary: strict one-day-ahead** — 21 past-only/calendar features, with no measurements from the day being predicted. Results are in `results/G7/strict_day_ahead/` and explained in notebook `07_strict_day_ahead_reanalysis.ipynb`.
+2. **Supplementary: same-day-covariate sensitivity** — the original 34-feature experiment in `results/G7/` and notebooks 01–06. It assumes same-day meteorological/satellite/pollutant covariates are available, so it is not the operational next-day result. It is retained for comparison and transparency.
 
-The current pipeline prepares the dataset, constructs past-only predictors, and generates validation folds for the assigned Gradient Boosting model. Model comparison, hyperparameter tuning, explainability, and ablation studies belong to later project stages.
+## Primary strict one-day-ahead results
 
----
+| Item | Result |
+|---|---:|
+| Selected Gradient Boosting parameters | `n_estimators=100`, `learning_rate=0.05`, `max_depth=3` |
+| Hyperparameter search | **36 configurations**, exhaustive temporal CV; within the 50-configuration budget |
+| Temporal CV RMSE | **9.22 ± 3.20** µg/m³ |
+| Spatial CV RMSE | **10.09 ± 1.92** µg/m³ (10 features; no station PM2.5 history) |
+| Random CV RMSE | **9.24 ± 2.44** µg/m³ (diagnostic only) |
+| Held-out test RMSE | **5.51** µg/m³ (station-cluster bootstrap 95% CI: 4.96–6.14) |
+| Held-out test MAE / R² | **3.47 µg/m³ / 0.36** |
+| Persistence baseline test RMSE / MAE | 6.40 / 3.75 µg/m³ |
+| Test period | 2025-01-01 → 2026-04-06; 9,221 rows from 53 stations |
 
-## Repository Structure
+The strict model beats the persistence baseline on the held-out test set. The temporal fold comparison is directionally consistent; with only five folds, the exact Wilcoxon p-value has limited resolution (minimum 0.0625). Station-level paired comparisons are also reported in `comparisons.csv`, but station-level dependence means they should be treated as supplementary evidence rather than fully independent samples.
 
-```text
-pm25-forecasting-aya/
-│
-├── data/
-│   ├── raw/                 # Original dataset (not included)
-│   └── processed/           # Generated processed datasets
-│
-├── notebooks/
-│   ├── 01_eda.ipynb         # Exploratory Data Analysis
-│   └── 02_timeseries.ipynb  # Time-Series Analysis & Validation
-│
-├── src/
-│   ├── config.py            # Project configuration
-│   ├── preprocessing.py     # Data cleaning and preprocessing
-│   ├── features.py          # Feature engineering and selection
-│   └── splits.py            # Validation fold generation
-│
-├── scripts/
-│   └── run_eda.py           # EDA pipeline entry point
-│
-├── folds/                   # Saved validation folds
-├── results/                 # Generated summary tables
-├── figures/                 # EDA figures
-├── reports/                 # Project reports
-├── presentation/            # Project presentation
-│
-└── README.md
-```
+**Most important strict features (permutation importance):** PM2.5 lag-1, 7-day PM2.5 maximum, 7-day and 3-day PM2.5 means, then PM2.5 lag-2. This confirms that recent PM2.5 history is the strongest signal when it is legitimately available at forecast time.
 
----
 
-## Dataset
+### Strict-model ablation and learning curve
 
-The project expects the following input file:
+The strict 21-feature model was also evaluated with four feature families removed one at a time on the same five temporal folds. Mean RMSE was 9.222 for the full model, 10.253 without PM2.5 history, 9.195 without AOD history, 9.211 without NO2 history, and 9.254 without calendar features. Removing PM2.5 history worsened RMSE in all five folds, but its exact five-fold p-value (0.0625) does not pass Holm correction across the four ablation comparisons; interpret this as a consistent descriptive signal, not a statistically significant result after correction. The other removals changed mean RMSE only slightly.
 
-`combined_gee_pm25.csv`
+The strict training-size curve uses 2,330, 5,824, 11,648, 17,471 and 23,295 training rows (10%, 25%, 50%, 75%, 100%). Validation RMSE ranges from 9.463 at 10% to 8.958 at 100%. Monthly held-out test errors are saved in `results/G7/strict_day_ahead/test_monthly.csv` and compared with persistence.
 
-For local execution, place it at:
+## Supplementary same-day-covariate experiment
+
+The original 34-feature analysis selected the same Gradient Boosting configuration and reported temporal CV RMSE 9.26 ± 3.26 and test RMSE 5.42 (MAE 3.33, R² 0.39). It uses measurements from day *t*, so its slightly lower test error must **not** be presented as a better one-day-ahead forecast. It represents a different setting (same-day estimate / forecast conditional on day-*t* covariates). Full fold-level tables, ablations, baselines, statistics, figures, and notebooks remain available in `results/G7/` and notebooks 01–06.
+
+## Repository layout
 
 ```text
-data/raw/combined_gee_pm25.csv
+src/                 data validation, features, folds, models, evaluation, statistics, plots
+scripts/             01–10 supplementary pipeline; 11 strict search/CV/test; 12 strict finalization; 14 ablation; 15 strict learning curve/monthly errors
+notebooks/           01–06 supplementary analysis; 07 strict one-day-ahead results
+data/raw/            course-provided cleaned CSV (local archive only; excluded from Git)
+folds/          teacher-provided temporal, spatial and diagnostic random folds
+results/G7/          standardized supplementary outputs and supporting files
+results/G7/strict_day_ahead/  primary strict outputs, feature manifest, comparisons and stability
+results/consolidated/ standardized supplementary CSV copies
+figures/              24 figures, including three strict-model figures
+docs/                 decisions, protocol compliance, publishing and hand-off checklists
+tests/                 leakage and fold-integrity tests
 ```
 
-When using Google Colab, upload the original CSV when required by the notebook.
-
-**Note:** The raw dataset is not included in this repository. Obtain it from the approved project source and verify its license and variable units before redistribution.
-
-### Data Cleaning
-
-The preprocessing workflow retains observations satisfying the following conditions:
-
-- PM2.5 is present.
-- PM2.5 is strictly between 0 and 500.
-- The date is valid.
-- The station ID is available.
-
-Dataset statistics, including the number of retained observations and stations, should be confirmed by rerunning the pipeline using the exact source CSV.
-
----
-
-## Installation & Setup
-
-**Requirements:** Python 3.10 or newer.
-
-Install the project dependencies from the repository root:
+## Quick verification (seconds, not a full experiment)
 
 ```bash
-python -m pip install -r requirements
+python -m compileall -q src scripts tools tests
+python -m pytest -q tests
+python scripts/01_audit.py
 ```
 
----
-
-## Running the Project
-
-Before running the scripts, make sure the source CSV is available at:
-
-```text
-data/raw/combined_gee_pm25.csv
-```
-
-Run the following commands from the repository root, in order.
-
-### 1. Data Preprocessing & EDA
+## Full reproduction
 
 ```bash
-python scripts/run_eda.py
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+bash run_all.sh
 ```
 
-This step performs data cleaning and generates exploratory summary tables and figures.
-
-### 2. Feature Engineering
+The full pipeline includes the supplementary experiments, notebook regeneration, and the strict day-ahead reanalysis; runtime depends strongly on the CPU. The pipeline runs two exhaustive 36-configuration searches and can take a substantial amount of time. To run only the strict primary analysis after installing dependencies and placing the CSV at `data/raw/shared_cleaned_dataset.csv`:
 
 ```bash
-python -m src.features
+python scripts/11_strict_day_ahead_reanalysis.py
+python scripts/12_finalize_strict_day_ahead.py
+python scripts/14_strict_feature_ablation.py
+python scripts/15_strict_size_curve_monthly.py
 ```
 
-This step constructs the one-day-ahead feature dataset using historical observations.
+Seed 42 is used where supported. Teacher fold files index the CSV by row position, so **do not sort, filter, or reorder the supplied CSV** before running the project.
 
-### 3. Validation Fold Generation
+## Dataset and licensing
 
-```bash
-python -m src.splits
-```
+Source listed by the course: Kaggle, *Air Quality – Mediterranean Basin (2016–2026)*, by `sarahameziane`. The exact dataset licence and some source-variable units are not documented in the supplied CSV. The raw CSV is included in this local course archive for reproducibility but is excluded from Git by `.gitignore`. Keep the GitHub repository private until redistribution permission is confirmed.
 
-This step generates the temporal, spatial, and random diagnostic validation folds.
+## Limitations
 
----
+- The dataset has irregular station coverage and a strongly skewed PM2.5 target; rare high-pollution episodes remain difficult to predict.
+- Teacher spatial folds separate station IDs, not necessarily nearby geographic locations; the supplementary audit found many close/co-located stations split across folds.
+- The strict spatial analysis removes PM2.5 history, as an unseen station has no local target history. Its score is therefore a distinct generalization setting.
+- Permutation importance and ranking stability are included; SHAP was not run (optional extension).
+- A fresh independent reproduction by another group has not been performed in this environment.
+- The dataset licence and exact units/provenance for some satellite/pollutant variables still require confirmation.
 
-## Feature Engineering & Leakage Prevention
+## Code licence
 
-The forecasting setup follows a past-only information rule:
-
-**To predict PM2.5 on day *t*, the model must not use measurements from day *t*.**
-
-The feature-selection function:
-
-`src.features.get_model_feature_columns()`
-
-uses an explicit whitelist of eligible predictors.
-
-The selected features include:
-
-- Historical lagged measurements.
-- Past-only rolling statistics.
-- Historical differences.
-- Calendar variables known in advance.
-
-The following variables are excluded from model inputs:
-
-- Raw same-day environmental measurements.
-- Target-day PM2.5.
-- Station identifiers.
-- Latitude and longitude.
-- Isolation Forest anomaly flags.
-
-The expected number of eligible features is **23**, provided that all nine source predictors and the required engineered feature columns are available. The actual number is printed when the pipeline runs.
-
-Raw measurements and metadata may remain in the engineered dataset for inspection and auditing, but they must not be passed to the forecasting model.
-
----
-
-## Validation Strategy
-
-The project uses multiple validation approaches:
-
-- **Temporal validation:** evaluates generalization across time.
-- **Spatial validation:** evaluates generalization across stations.
-- **Random K-Fold:** used for diagnostic comparison only.
-
-Temporal and spatial validation are the primary evaluation strategies.
-
-Fold indices refer to rows of the development dataset after sorting and resetting the index.
-
-The final future test period is:
-
-`2025-04-07` to `2026-04-06`.
-
----
-
-## Notebooks
-
-| Notebook | Description |
-|---|---|
-| `01_eda.ipynb` | Data cleaning checks, descriptive statistics, outlier diagnostics, correlations, and exploratory figures. |
-| `02_timeseries.ipynb` | Temporal diagnostics, past-only feature engineering, leakage-safe feature selection, and validation protocol. |
-
-**Important:** Lag 0 in the exploratory lead–lag analysis is descriptive only. It is not used as a forecasting input.
-
-Both notebooks can be executed in Google Colab by uploading the original CSV when required.
-
----
-
-## Project Status
-
-The current stage focuses on:
-
-- Data preprocessing.
-- Exploratory Data Analysis.
-- Time-series analysis.
-- Past-only feature engineering.
-- Leakage prevention.
-- Temporal and spatial validation preparation.
-
-Model fitting, hyperparameter optimization, model comparison, explainability, and ablation studies are subsequent stages of the project.
+The repository's code is MIT-licensed (`LICENSE`). This does not grant redistribution rights for the course dataset.

@@ -1,0 +1,10 @@
+{
+ "rmse_pooled": 5.415018911361006,
+ "ci95_low": 4.87344810131429,
+ "ci95_high": 6.040501107104201,
+ "bootstrap": "station-cluster bootstrap, 2000 resamples",
+ "n_rows": 9221,
+ "n_stations": 53,
+ "test_start": "2025-01-01",
+ "test_end": "2026-04-06"
+}

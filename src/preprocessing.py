@@ -1,69 +1,74 @@
+"""Loading, validating and auditing the shared dataset (protocol steps 1-5)."""
+from __future__ import annotations
+import numpy as np
 import pandas as pd
+from . import config as C
 
-ALIASES = {
-    "PM2.5": "pm25", "PM25": "pm25", "PM_25": "pm25",
-    "station_id": "id", "station": "id", "station_name": "sensor_name",
-    "lat": "latitude", "lon": "longitude", "lng": "longitude",
-    "temperature": "temperature_celsius", "temp": "temperature_celsius",
-    "pressure": "pressure_mb", "wind_u_component": "wind_u", "wind_v_component": "wind_v",
-    "no2": "NO2", "co": "CO", "o3": "O3"
-}
 
-NUMERIC_CANDIDATES = [
-    "latitude", "longitude", "temperature_celsius", "pressure_mb",
-    "wind_u", "wind_v", "NO2", "CO", "O3", "AOD", "pm25"
-]
-
-def standardize_columns(dataframe):
-    """Standardize known column aliases and normalize data types."""
-    df = dataframe.rename(
-        columns={column: ALIASES[column] for column in dataframe.columns if column in ALIASES}
-    ).copy()
-
-    required = ["date", "id", "pm25"]
-    missing = [column for column in required if column not in df.columns]
-    if missing:
-        raise ValueError(f"Missing required columns: {missing}")
-
-    df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.normalize()
-    if "datetime_utc" in df.columns:
-        df["datetime_utc"] = pd.to_datetime(df["datetime_utc"], errors="coerce")
-
-    for column in NUMERIC_CANDIDATES:
-        if column in df.columns:
-            df[column] = pd.to_numeric(df[column], errors="coerce")
-
-    df["id"] = df["id"].astype("string")
-    if "sensor_name" in df.columns:
-        df["sensor_name"] = df["sensor_name"].astype("string")
+def load_raw() -> pd.DataFrame:
+    """Load the shared cleaned dataset sorted by date (row order = fold-index order)."""
+    df = pd.read_csv(C.RAW_CSV, parse_dates=[C.DATE])
+    assert df["row_id"].is_unique and (df["row_id"].to_numpy() == np.arange(len(df))).all(), \
+        "fold JSON files index rows by position == row_id; the file order must not change"
+    assert df[C.DATE].is_monotonic_increasing, "dataset must stay sorted by date"
     return df
 
-def clean_pm25_dataframe(dataframe):
-    """
-    Apply the project's documented mandatory cleaning:
-    keep rows with PM2.5 > 0 and < 500, valid dates and station IDs.
-    """
-    df = standardize_columns(dataframe)
-    initial_rows = len(df)
-    counts = {
-        "initial_rows": initial_rows,
-        "missing_pm25": int(df["pm25"].isna().sum()),
-        "pm25_le_zero": int((df["pm25"].notna() & df["pm25"].le(0)).sum()),
-        "pm25_ge_500": int((df["pm25"].notna() & df["pm25"].ge(500)).sum()),
-        "invalid_date": int(df["date"].isna().sum()),
-        "missing_station_id": int(df["id"].isna().sum()),
+
+def development(df: pd.DataFrame) -> pd.DataFrame:
+    return df[df["set"].isin(C.DEV_SETS)]
+
+
+def test_period(df: pd.DataFrame) -> pd.DataFrame:
+    return df[df["set"] == C.TEST_SET]
+
+
+def sentinel_and_duplicate_counts(df: pd.DataFrame) -> dict:
+    """Counts needed for the 'cleaning counts' table (rows removed = 0 if the provider cleaned them)."""
+    t = df[C.TARGET]
+    cols_wo_rowid = [c for c in df.columns if c != "row_id"]
+    return {
+        "rows": len(df),
+        "target_missing": int(t.isna().sum()),
+        "target_le_0": int((t <= 0).sum()),
+        "target_ge_500": int((t >= 500).sum()),
+        "duplicate_rows_all_columns": int(df.duplicated(cols_wo_rowid).sum()),
+        "duplicate_station_date": int(df.duplicated([C.STATION, C.DATE]).sum()),
+        "duplicate_date_lat_lon_station": int(df.duplicated([C.DATE, *C.COORDS, C.STATION]).sum()),
     }
 
-    df = df[df["pm25"].notna() & df["pm25"].gt(0) & df["pm25"].lt(500)].copy()
-    df = df[df["date"].notna() & df["id"].notna()].copy()
-    df = df.sort_values(["id", "date"]).reset_index(drop=True)
 
-    counts["rows_retained"] = len(df)
-    return df, counts
+def haversine_km(lat1, lon1, lat2, lon2):
+    r = 6371.0088
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    dphi, dl = p2 - p1, np.radians(lon2 - lon1)
+    a = np.sin(dphi / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dl / 2) ** 2
+    return 2 * r * np.arcsin(np.sqrt(a))
 
-def load_and_clean_csv(input_path, output_path=None):
-    raw = pd.read_csv(input_path)
-    cleaned, counts = clean_pm25_dataframe(raw)
-    if output_path is not None:
-        cleaned.to_csv(output_path, index=False)
-    return cleaned, counts
+
+def station_table(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per station: coordinates, name, observation counts and calendar coverage."""
+    g = df.groupby(C.STATION)
+    st = g.agg(sensor_name=("sensor_name", "first"), latitude=("latitude", "first"),
+               longitude=("longitude", "first"), n_obs=(C.TARGET, "size"),
+               first_date=(C.DATE, "min"), last_date=(C.DATE, "max"),
+               pm25_mean=(C.TARGET, "mean"), pm25_median=(C.TARGET, "median"),
+               pm25_max=(C.TARGET, "max"),
+               share_gt25=(C.TARGET, lambda s: float((s > 25).mean())))
+    st["span_days"] = (st["last_date"] - st["first_date"]).dt.days + 1
+    st["coverage"] = st["n_obs"] / st["span_days"]
+    gaps = g[C.DATE].apply(lambda s: s.sort_values().diff().dt.days.dropna())
+    gaps = gaps.reset_index(level=1, drop=True) if isinstance(gaps.index, pd.MultiIndex) else gaps
+    st["max_gap_days"] = gaps.groupby(level=0).max()
+    st["median_gap_days"] = gaps.groupby(level=0).median()
+    return st.reset_index()
+
+
+def nearest_station_km(st: pd.DataFrame) -> pd.DataFrame:
+    """Nearest *other* station (km) for every station: used to judge spatial-CV independence."""
+    lat, lon = st["latitude"].to_numpy(), st["longitude"].to_numpy()
+    d = haversine_km(lat[:, None], lon[:, None], lat[None, :], lon[None, :])
+    np.fill_diagonal(d, np.inf)
+    j = d.argmin(1)
+    return pd.DataFrame({C.STATION: st[C.STATION].to_numpy(),
+                         "nearest_id": st[C.STATION].to_numpy()[j],
+                         "nearest_km": d[np.arange(len(st)), j]})

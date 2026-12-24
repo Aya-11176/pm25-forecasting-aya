@@ -1,0 +1,5 @@
+model,plateau_fraction,plateau_definition
+ExtraTrees,0.1,smallest fraction after which more data improves RMSE by < 5 %
+GB_starting_config,0.1,smallest fraction after which more data improves RMSE by < 5 %
+GB_tuned_rank1,0.1,smallest fraction after which more data improves RMSE by < 5 %
+Persistence,0.1,smallest fraction after which more data improves RMSE by < 5 %

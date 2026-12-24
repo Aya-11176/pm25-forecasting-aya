@@ -1,0 +1,12 @@
+rank,base_config,changed_parameter,neighbor_value,neighbor_rmse_mean,base_rmse_mean,delta_rmse_pct,verdict
+1,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",n_estimators,200.0,9.347932686933111,9.221946331079884,1.366157981516621,stable (all tested neighbours <= +5% RMSE)
+1,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",learning_rate,0.01,9.394486093989116,9.221946331079884,1.8709690635233511,stable (all tested neighbours <= +5% RMSE)
+1,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",learning_rate,0.1,9.389245658069884,9.221946331079884,1.814143359587398,stable (all tested neighbours <= +5% RMSE)
+1,"{""learning_rate"": 0.05, ""max_depth"": 3, ""n_estimators"": 100}",max_depth,5.0,9.6111528240451,9.221946331079884,4.220437627721904,stable (all tested neighbours <= +5% RMSE)
+2,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 500}",n_estimators,200.0,9.22855997002316,9.22424728782708,0.04675375736913534,sensitive / incomplete neighbourhood
+2,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 500}",learning_rate,0.05,9.756712928543532,9.22424728782708,5.772456267723102,sensitive / incomplete neighbourhood
+2,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 500}",max_depth,5.0,9.57191596439954,9.22424728782708,3.769073678578274,sensitive / incomplete neighbourhood
+3,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 200}",n_estimators,100.0,9.394486093989116,9.22855997002316,1.7979633280265719,stable (all tested neighbours <= +5% RMSE)
+3,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 200}",n_estimators,500.0,9.22424728782708,9.22855997002316,-0.04673190844604651,stable (all tested neighbours <= +5% RMSE)
+3,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 200}",learning_rate,0.05,9.347932686933111,9.22855997002316,1.2935140184135634,stable (all tested neighbours <= +5% RMSE)
+3,"{""learning_rate"": 0.01, ""max_depth"": 3, ""n_estimators"": 200}",max_depth,5.0,9.471973012753423,9.22855997002316,2.6376059051567635,stable (all tested neighbours <= +5% RMSE)

@@ -1,0 +1,49 @@
+{
+  "best": {
+    "n_estimators": 100,
+    "learning_rate": 0.05,
+    "max_depth": 3
+  },
+  "top3": [
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 3
+    },
+    {
+      "n_estimators": 500,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    }
+  ],
+  "selection": "exhaustive 36-configuration grid on teacher temporal folds",
+  "features": [
+    "doy_sin",
+    "doy_cos",
+    "is_weekend",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag7",
+    "pm25_roll3_mean",
+    "pm25_roll7_mean",
+    "pm25_roll7_std",
+    "pm25_roll7_max",
+    "pm25_n_obs_7d",
+    "pm25_diff1",
+    "days_since_last_obs",
+    "aod_lag1",
+    "aod_lag2",
+    "aod_lag3",
+    "aod_roll3_mean",
+    "aod_roll7_max",
+    "days_since_high_aod",
+    "no2_lag1"
+  ],
+  "seed": 42
+}

@@ -1,0 +1,12 @@
+# Exact versions used to produce results/G7 (Python 3.13)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+joblib==1.6.0
+# optional
+pytest>=9.0          # python -m pytest -q tests
+jupyterlab>=4.0      # only to open/re-run the notebooks interactively
+# shap>=0.46         # optional SHAP extension (not used for the reported results)

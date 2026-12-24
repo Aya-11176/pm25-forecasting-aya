@@ -1,0 +1,6 @@
+{
+ "wall_seconds": 509.8152305809999,
+ "n_configs": 36,
+ "n_cpu": 2,
+ "search": "exhaustive grid, 5 temporal folds, staged evaluation of n_estimators"
+}

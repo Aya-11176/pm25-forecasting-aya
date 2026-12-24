@@ -1,6 +1,23 @@
-data/*
-!data/.gitkeep
-.venv/
-venv/
+
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
+.pytest_cache/
+logs/
+.venv/
+.DS_Store
+
+# Temporary experiment caches
+results/G7/parts/grid_cache/
+results/G7/parts/ablation_cache/
+results/G7/parts/*.pkl
+results/G7/strict_day_ahead/parts/grid_cache/
+results/G7/strict_day_ahead/parts/grid_cache_12config/
+results/G7/strict_day_ahead/parts/grid_cache_36config/
+results/G7/strict_day_ahead/parts/*.pkl
+
+# Keep course datasets local; do not upload them
+data/raw/*.csv
+data/processed/*
+!data/processed/.gitkeep
+

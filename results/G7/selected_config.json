@@ -1,0 +1,29 @@
+{
+ "best": {
+  "n_estimators": 100,
+  "learning_rate": 0.05,
+  "max_depth": 3
+ },
+ "top3": [
+  {
+   "n_estimators": 100,
+   "learning_rate": 0.05,
+   "max_depth": 3
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.01,
+   "max_depth": 3
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.01,
+   "max_depth": 3
+  }
+ ],
+ "robustness": {
+  "1": "stable (worst neighbour <= +5% RMSE)",
+  "2": "stable (worst neighbour <= +5% RMSE)",
+  "3": "sensitive (a neighbouring setting is >5% worse)"
+ }
+}
